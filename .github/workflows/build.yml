@@ -6,10 +6,10 @@ jobs:
     env:
       BUNDLE_BUILD__TORCH___RB: "--with-torch-dir=/home/runner/libtorch"
       BUNDLE_BUILD__TORCHCODEC: "--with-torch-dir=/home/runner/libtorch"
-      LIBTORCH_VERSION: 2.12.1
+      LIBTORCH_VERSION: 2.15.0
     steps:
-      - uses: actions/checkout@v6
-      - uses: actions/cache@v5
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v6
         with:
           path: ~/libtorch
           key: libtorch-${{ env.LIBTORCH_VERSION }}
@@ -23,9 +23,9 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install libavcodec-dev libavdevice-dev libavfilter-dev libavutil-dev
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "4.0"
+          ruby-version: 4.1
           bundler-cache: true
-      - uses: actions/cache@v5
+      - uses: actions/cache@v6
         with:
           path: ~/data
           key: data
